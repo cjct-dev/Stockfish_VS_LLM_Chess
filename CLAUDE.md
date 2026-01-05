@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Important: Version Control
+
+When making changes to code files in this repository, always push updates to the linked GitHub repository to keep the remote in sync.
+
 ## Project Overview
 
 LLM vs Stockfish Chess Battle - A pygame-based application that pits Large Language Models against the Stockfish chess engine, with live visualization and MP4 video recording.
@@ -26,6 +30,15 @@ python stockfish_battle.py "model/name" --time 0.5
 
 # Example with specific model
 python stockfish_battle.py "google/gemini-2.0-flash-001" --elo 1200
+
+# Run multiple games and graph learning progress
+python learning_curve.py "model/name" --games 10 --elo 1200
+
+# Analyze existing games without running new ones
+python learning_curve.py "model/name" --games 0 --continue
+
+# Continue from previous runs and add more games
+python learning_curve.py "model/name" --games 5 --elo 1200 --continue
 ```
 
 ## Environment Setup
@@ -48,6 +61,12 @@ Requires `OPENROUTER_API_KEY` in `.env` file (loaded via python-dotenv).
   - `get_stockfish_move()`: Gets moves from Stockfish via `chess.engine`
   - `generate_match_summary()`: LLM generates post-game analysis
   - Configurable Stockfish strength: `--elo` (rating) or `--depth` (search depth)
+
+- **`learning_curve.py`**: Multi-game runner with learning visualization
+  - Runs multiple games sequentially and tracks metrics
+  - Graphs in-context learning progress after each game
+  - Tracks: game results (win/loss/draw/forfeit), moves survived, illegal attempts
+  - Can analyze existing games or continue from previous runs
 
 ### Game Flow
 
@@ -81,6 +100,8 @@ Each game creates a run folder in `runs/` with:
 - `opencv-python` (cv2): Video recording
 - `requests`: API calls to OpenRouter
 - `python-dotenv`: Environment variable loading
+- `matplotlib`: Learning curve visualization (for learning_curve.py)
+- `numpy`: Trend line calculations (optional, for learning_curve.py)
 
 ### System Requirements
 
